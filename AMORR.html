@@ -1,0 +1,520 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, con amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wine: #74263d;
+      --rose: #d96783;
+      --blush: #f8e8e6;
+      --cream: #fffaf3;
+      --ink: #38232b;
+      --gold: #d6aa65;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10vh;
+      z-index: -1;
+      width: 18px;
+      height: 26px;
+      border-radius: 70% 30% 70% 30%;
+      background: rgba(217, 103, 131, .26);
+      animation: fall linear infinite;
+    }
+
+    .petal:nth-child(1) { left: 8%; animation-duration: 11s; }
+    .petal:nth-child(2) { left: 25%; animation-duration: 16s; animation-delay: -4s; }
+    .petal:nth-child(3) { left: 47%; animation-duration: 13s; animation-delay: -8s; }
+    .petal:nth-child(4) { left: 71%; animation-duration: 18s; animation-delay: -2s; }
+    .petal:nth-child(5) { left: 90%; animation-duration: 12s; animation-delay: -6s; }
+
+    @keyframes fall {
+      to { transform: translate(16vw, 115vh) rotate(540deg); }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 16% 20%, #f5cbd0 0, transparent 24rem),
+        radial-gradient(circle at 88% 78%, #f6d8b4 0, transparent 28rem),
+        var(--cream);
+    }
+
+    .hero-inner { max-width: 770px; }
+
+    .eyebrow {
+      color: var(--rose);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 600;
+    }
+
+    h1, h2 {
+      font-family: "Cormorant Garamond", serif;
+      margin: .3em 0;
+      font-weight: 600;
+      line-height: .93;
+    }
+
+    h1 {
+      color: var(--wine);
+      font-size: clamp(4.2rem, 12vw, 8.6rem);
+    }
+
+    h2 {
+      color: var(--wine);
+      font-size: clamp(3.1rem, 7vw, 5rem);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 1.5rem auto 2.4rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-style: italic;
+    }
+
+    .heart {
+      display: inline-grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      border: 1px solid rgba(116, 38, 61, .25);
+      border-radius: 50%;
+      color: var(--wine);
+      text-decoration: none;
+      font-size: 1.65rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 14px rgba(217, 103, 131, .10);
+      }
+    }
+
+    section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 6.5rem 1.5rem;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .polaroid {
+      padding: 1rem 1rem 3.2rem;
+      background: #fff;
+      transform: rotate(-4deg);
+      box-shadow: 0 18px 38px rgba(65, 31, 40, .14);
+    }
+
+    .polaroid-art {
+      height: 340px;
+      display: grid;
+      place-items: center;
+      font-size: 8rem;
+      background: linear-gradient(145deg, #f7c9cf, #f6e4d1);
+    }
+
+    .copy {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #61454d;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .quote {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.7rem;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(64, 31, 41, .08);
+      transition: .25s ease;
+    }
+
+    .quote:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    .quote p {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      line-height: 1.13;
+    }
+
+    .quote span {
+      color: var(--rose);
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ambience {
+      max-width: none;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1.5rem;
+      color: #fff7f1;
+      text-align: center;
+      background: var(--wine);
+    }
+
+    .ambience::before,
+    .ambience::after {
+      content: "♥";
+      position: absolute;
+      color: rgba(255, 255, 255, .06);
+      font-size: 18rem;
+      line-height: 1;
+    }
+
+    .ambience::before { left: -3rem; top: -4rem; }
+    .ambience::after { right: -3rem; bottom: -6rem; }
+
+    .ambience > div {
+      position: relative;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .ambience h2 { color: #fff7f1; }
+
+    .sound-note {
+      margin-top: 1rem !important;
+      color: #f5cbd0;
+      font-size: .8rem;
+    }
+
+    .reasons {
+      padding-top: 1rem;
+      text-align: center;
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .reason {
+      padding: 1.5rem .9rem;
+      border-radius: 50% 50% 12px 12px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(64, 31, 41, .08);
+    }
+
+    .reason b {
+      display: block;
+      margin-bottom: .55rem;
+      font-size: 1.8rem;
+    }
+
+    .reason span {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.25rem;
+    }
+
+    .sparkles {
+      color: var(--gold);
+      letter-spacing: .35em;
+      font-size: 1.1rem;
+    }
+
+    .promise {
+      padding-bottom: 8rem;
+      text-align: center;
+    }
+
+    .promise .letter {
+      position: relative;
+      max-width: 680px;
+      margin: 2rem auto 0;
+      padding: 3.3rem 2rem;
+      border: 1px solid rgba(214, 170, 101, .55);
+      background: linear-gradient(130deg, #fffdf8, #fff5ec);
+    }
+
+    .letter::before {
+      content: "✦";
+      position: absolute;
+      top: -14px;
+      left: calc(50% - 12px);
+      padding: 0 8px;
+      color: var(--gold);
+      background: var(--cream);
+      font-size: 24px;
+    }
+
+    .letter p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.55rem;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    button {
+      padding: .9rem 1.3rem;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--rose);
+      font: 600 .82rem "DM Sans";
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: var(--wine);
+      transform: translateY(-2px);
+    }
+
+    #secret {
+      min-height: 1.4rem;
+      margin-top: 1.4rem;
+      color: var(--rose);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+    }
+
+    footer {
+      padding: 2rem;
+      color: #875e69;
+      background: var(--blush);
+      text-align: center;
+      font-size: .78rem;
+    }
+
+    @media (max-width: 720px) {
+      .intro,
+      .quote-grid,
+      .reason-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro { gap: 2rem; }
+      .polaroid-art { height: 270px; }
+      .quote { min-height: 160px; }
+      section { padding: 4.5rem 1.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <i class="petal"></i>
+  <i class="petal"></i>
+  <i class="petal"></i>
+  <i class="petal"></i>
+  <i class="petal"></i>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">una pequeña carta sin final</div>
+      <h1>Amor bonito</h1>
+      <p>De esos que se sienten como hogar, incluso en los días en que el mundo parece enorme.</p>
+      <a class="heart" href="#frases" aria-label="Descubrir frases de amor">♥</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="polaroid">
+        <div class="polaroid-art">🌹</div>
+      </div>
+
+      <div>
+        <div class="eyebrow">para guardar cerca</div>
+        <h2>Que nunca nos falten razones para elegirnos.</h2>
+        <p class="copy">
+          El amor está en las grandes promesas, sí; pero también en el café compartido,
+          en preguntar “¿llegaste bien?”, en las risas inesperadas y en quedarse cuando
+          todo invita a irse. Esta página es un rinconcito para celebrar ese tipo de amor.
+        </p>
+      </div>
+    </section>
+
+    <section id="frases">
+      <div class="eyebrow">palabras que abrazan</div>
+      <h2>Frases para dos</h2>
+
+      <div class="quote-grid">
+        <article class="quote">
+          <p>“Contigo, hasta lo cotidiano se vuelve extraordinario.”</p>
+          <span>amor diario</span>
+        </article>
+
+        <article class="quote">
+          <p>“No eres mi mitad: eres mi persona favorita para compartir el mundo.”</p>
+          <span>amor consciente</span>
+        </article>
+
+        <article class="quote">
+          <p>“Qué suerte coincidir en esta inmensidad y poder llamarnos hogar.”</p>
+          <span>amor que queda</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="ambience">
+      <div>
+        <div class="eyebrow" style="color:#f4b6c3">un ambiente para nosotros</div>
+        <h2>Un susurro de calma</h2>
+        <p>Sin canciones, sin prisas: unas campanillas suaves para acompañar este rincón de amor.</p>
+
+        <button id="ambient-toggle" type="button">✦ Encender ambiente</button>
+        <p id="sound-note" class="sound-note">El sonido se activa solo cuando tú lo decides.</p>
+      </div>
+    </section>
+
+    <section class="reasons">
+      <div class="eyebrow">las cosas pequeñas</div>
+      <h2>Detalles que también dicen “te amo”</h2>
+      <p class="sparkles">✦ &nbsp; ✦ &nbsp; ✦</p>
+
+      <div class="reason-grid">
+        <div class="reason">
+          <b>☕</b>
+          <span>Guardar tu café como te gusta</span>
+        </div>
+
+        <div class="reason">
+          <b>🌙</b>
+          <span>Desearte dulces sueños</span>
+        </div>
+
+        <div class="reason">
+          <b>💌</b>
+          <span>Dejarte un mensaje bonito</span>
+        </div>
+
+        <div class="reason">
+          <b>🤍</b>
+          <span>Elegirnos, una vez más</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="eyebrow">un último detalle</div>
+      <h2>Y si alguna vez lo olvidas…</h2>
+
+      <div class="letter">
+        <p>
+          Te elegiría en las versiones fáciles y en las que requieren más paciencia.
+          Te elegiría en cada universo posible, porque contigo la vida tiene una luz distinta.
+        </p>
+
+        <button id="reveal">Abrir un mensaje secreto</button>
+        <div id="secret" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño, pétalos y un poquito de magia ✦</footer>
+
+  <script>
+    const lines = [
+      "Eres mi casualidad favorita.",
+      "Gracias por hacer bonito el camino.",
+      "Hoy también te elijo.",
+      "Mi lugar favorito siempre será contigo."
+    ];
+
+    document.getElementById("reveal").addEventListener("click", () => {
+      document.getElementById("secret").textContent =
+        lines[Math.floor(Math.random() * lines.length)];
+    });
+
+    let audioContext;
+    let ambientTimer;
+    let ambientOn = false;
+
+    function chime(frequency) {
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, now);
+
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.055, now + .04);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + 1.9);
+
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 2);
+    }
+
+    document.getElementById("ambient-toggle").addEventListener("click", function () {
+      if (!ambientOn) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        const play = () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          chime(notes[Math.floor(Math.random() * notes.length)]);
+        };
+
+        play();
+        ambientTimer = setInterval(play, 3800);
+        ambientOn = true;
+
+        this.textContent = "❦ Apagar ambiente";
+        document.getElementById("sound-note").textContent =
+          "Campanillas suaves encendidas.";
+      } else {
+        clearInterval(ambientTimer);
+        audioContext.close();
+        ambientOn = false;
+
+        this.textContent = "✦ Encender ambiente";
+        document.getElementById("sound-note").textContent =
+          "El sonido se activa solo cuando tú lo decides.";
+      }
+    });
+  </script>
+</body>
+</html>
+```
